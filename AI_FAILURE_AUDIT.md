@@ -1,6 +1,6 @@
 # ai failure audit lab 5
 
-## 0.1
+## 0
 - AppProvider.jsx: AI để chung component với 2 hook useAppState, useAppDispatch trong 1 file nên oxlint báo only-export-components, sửa file này thì vite reload cả trang
 - Chưa sửa vì chỉ là warning, app vẫn chạy đúng
 
@@ -12,3 +12,7 @@
 
 - Pagination.jsx: bấm Sau tới trang cuối thì nút bị disabled, focus bàn phím rơi về body, phải tab lại từ đầu trang
 - Chưa sửa vì lỗi nhẹ, chuột vẫn dùng bình thường 
+
+## 1
+- reels.js: AI đưa 2 link video google (ForBiggerBlazes, ForBiggerJoyrides) đã chết, mở ra bị 403 forbidden, link w3schools cũng lúc được lúc 403
+- Sửa: thay hết bằng clip mẫu mới
