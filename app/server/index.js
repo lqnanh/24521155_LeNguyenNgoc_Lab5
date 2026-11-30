@@ -4,7 +4,9 @@ import mongoose from 'mongoose';
 
 // Nạp model ngay khi khởi động để Mongoose tạo index lúc kết nối
 import './models/EvidenceReel.js';
+import './models/Message.js';
 import reelsRouter from './routes/reels.js';
+import messagesRouter from './routes/messages.js';
 
 const PORT = Number(process.env.PORT) || 3001;
 const { MONGODB_URI, CLIENT_ORIGIN } = process.env;
@@ -21,6 +23,7 @@ app.get('/api/v2/health', (req, res) => {
 
 // Routes
 app.use('/api/v2/reels', reelsRouter);
+app.use('/api/v2/rooms', messagesRouter);
 
 // 404 cho mọi đường dẫn không khớp route nào
 app.use((req, res) => {
