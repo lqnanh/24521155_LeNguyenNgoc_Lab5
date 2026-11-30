@@ -26,7 +26,7 @@
 - Sửa: tự ghép, giữ export default như cũ
 
 - Reels.css: prompt kêu sửa màu chữ thông báo trong .reel-feed cho theme sáng nhưng AI bỏ qua, ko có trong phần css trả về
-- Sửa: nhắc lại ở prompt sau
+- Sửa: - Sửa: thêm .reel-feed > p màu trắng cố định, padding 16px
 
 - EndorseButton.jsx: nút bị disabled lúc đang gửi nên trình duyệt bỏ focus, nhấn Enter xong focus rơi về body, người dùng bàn phím phải tab lại từ đầu
 - Sửa: bỏ disabled, dùng aria-disabled, chặn bấm trùng bằng pendingRef có sẵn

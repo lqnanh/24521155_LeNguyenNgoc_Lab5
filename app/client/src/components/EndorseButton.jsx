@@ -35,7 +35,7 @@ export function EndorseButton({ reel, onEndorse }) {
         type="button"
         className="reel-endorse__btn"
         onClick={handleClick}
-        disabled={pending}
+        aria-disabled={pending}
         aria-label={`Ủng hộ kháng cáo: ${reel.title}, hiện có ${reel.endorsements} lượt`}
       >
         <span aria-hidden="true">{pending ? '…' : '👍'}</span>
