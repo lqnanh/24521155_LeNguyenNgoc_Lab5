@@ -204,3 +204,72 @@
   background: #475569;
   cursor: progress;
 }
+
+/* ===== Thanh đăng nhập ===== */
+.auth-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.auth-bar__user,
+.auth-bar__status {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.auth-bar__btn {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.auth-bar__btn:hover {
+  background: #1e40af;
+}
+
+.auth-bar__btn:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 5px #1d4ed8;
+}
+
+.auth-bar__btn[aria-disabled='true'] {
+  background: #475569;
+  cursor: progress;
+}
+
+.auth-bar__error {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #7f1d1d;
+  color: #fef2f2;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Lời nhắc đăng nhập thay cho form ===== */
+.chat-form__login {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chat-form__login-text {
+  margin: 0;
+  font-weight: 600;
+}

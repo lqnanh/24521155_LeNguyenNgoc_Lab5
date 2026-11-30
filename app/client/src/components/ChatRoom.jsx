@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { useAppDispatch, useAppState } from '../context/AppProvider.jsx'
 import { useRealtimeRoom } from '../hooks/useRealtimeRoom.js'
 import { useRoomHistory } from '../hooks/useRoomHistory.js'
-import { getSenderUid } from '../utils/senderUid.js'
+import { useAuth } from '../hooks/useAuth.js'
+import AuthBar from './AuthBar.jsx'
 import ChatForm from './ChatForm.jsx'
 import '../styles/Chat.css'
 
@@ -24,7 +25,7 @@ function formatTime(value) {
 function ChatRoom() {
   const { activeRoom, messages } = useAppState()
   const dispatch = useAppDispatch()
-  const [senderUid] = useState(getSenderUid)
+  const { user, loading: authLoading } = useAuth()
   const headingId = useId()
   const listRef = useRef(null)
 
@@ -40,9 +41,12 @@ function ChatRoom() {
 
   const currentRoom = ROOMS.find((room) => room.id === activeRoom)
   const isEmpty = !loading && !error && messages.length === 0
+  const myUid = user ? user.uid : null
 
   return (
     <section className="chat-room" aria-labelledby={headingId}>
+      <AuthBar />
+
       <h2 id={headingId} className="chat-room__title">
         {currentRoom ? currentRoom.label : activeRoom}
       </h2>
@@ -86,7 +90,7 @@ function ChatRoom() {
           tabIndex={0}
         >
           {messages.map((message) => {
-            const isOwn = message.senderUid === senderUid
+            const isOwn = myUid !== null && message.senderUid === myUid
             const time = formatTime(message.createdAt)
 
             return (
@@ -107,7 +111,14 @@ function ChatRoom() {
         </ul>
       </div>
 
-      <ChatForm roomId={activeRoom} senderUid={senderUid} />
+      {/* Chờ Firebase xác định trạng thái đăng nhập để không nháy câu "Đăng nhập để gửi" */}
+      {authLoading ? (
+        <p className="chat-room__status" role="status">
+          Đang kiểm tra đăng nhập...
+        </p>
+      ) : (
+        <ChatForm roomId={activeRoom} user={user} />
+      )}
     </section>
   )
 }

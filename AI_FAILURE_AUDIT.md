@@ -39,3 +39,6 @@
 
 - appReducer.js + useRoomHistory.js: SET_MESSAGES ko kiểm tra phòng, đổi phòng đúng lúc lịch sử phòng cũ về thì phòng mới hiện tin của phòng cũ
 - Sửa: SET_MESSAGES gửi kèm roomId, reducer bỏ qua nếu khác activeRoom
+
+- ChatForm.jsx: chưa đăng nhập thì ChatForm render thêm 1 AuthBar trong khi ChatRoom đã có AuthBar ở đầu, ra 2 nút "Đăng nhập bằng Google", mỗi cái có state riêng
+- Sửa: bỏ AuthBar trong ChatForm, chỉ để câu nhắc đăng nhập

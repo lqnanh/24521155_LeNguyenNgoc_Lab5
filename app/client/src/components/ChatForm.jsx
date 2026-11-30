@@ -4,17 +4,14 @@ import { useAppDispatch } from '../context/AppProvider.jsx'
 
 const MAX_LENGTH = 500
 
-function ChatForm({ roomId, senderUid }) {
+function ChatForm({ roomId, user }) {
   const dispatch = useAppDispatch()
 
   const baseId = useId()
-  const nameId = `${baseId}-name`
-  const nameErrorId = `${baseId}-name-error`
   const textId = `${baseId}-text`
   const textErrorId = `${baseId}-text-error`
   const textCountId = `${baseId}-text-count`
 
-  const [name, setName] = useState('')
   const [text, setText] = useState('')
   const [attempted, setAttempted] = useState(false)
   const [sending, setSending] = useState(false)
@@ -22,15 +19,11 @@ function ChatForm({ roomId, senderUid }) {
 
   // Ref chặn gửi trùng ngay lập tức, không phải chờ render lại
   const sendingRef = useRef(false)
-  const nameRef = useRef(null)
   const textRef = useRef(null)
 
   // Lỗi tính ngay lúc render, giống quy tắc của server
-  const trimmedName = name.trim()
   const trimmedText = text.trim()
   const isTooLong = trimmedText.length > MAX_LENGTH
-
-  const nameError = trimmedName === '' ? 'Vui lòng nhập tên.' : ''
 
   let textError = ''
   if (trimmedText === '') {
@@ -40,22 +33,17 @@ function ChatForm({ roomId, senderUid }) {
   }
 
   // Lỗi rỗng chỉ hiện sau khi bấm gửi; lỗi quá dài hiện ngay khi gõ
-  const showNameError = attempted && nameError !== ''
   const showTextError = (attempted || isTooLong) && textError !== ''
 
   const textDescribedBy = showTextError ? `${textCountId} ${textErrorId}` : textCountId
 
   async function handleSubmit(event) {
     event.preventDefault()
-    if (sendingRef.current) return
+    if (sendingRef.current || !user) return
 
     setAttempted(true)
     setSendError('')
 
-    if (nameError) {
-      nameRef.current?.focus()
-      return
-    }
     if (textError) {
       textRef.current?.focus()
       return
@@ -65,11 +53,9 @@ function ChatForm({ roomId, senderUid }) {
     setSending(true)
 
     try {
-      const created = await sendMessage(roomId, {
-        senderUid,
-        senderName: trimmedName,
-        text: trimmedText,
-      })
+      // getIdToken tự làm mới token nếu đã hết hạn
+      const idToken = await user.getIdToken()
+      const created = await sendMessage(roomId, trimmedText, idToken)
 
       if (created && created._id) {
         // Đặt roomId trước để tin từ server (nếu có roomId) ghi đè lên
@@ -101,30 +87,13 @@ function ChatForm({ roomId, senderUid }) {
     }
   }
 
+  // Đặt sau tất cả hook để thứ tự hook không đổi giữa các lần render
+  if (!user) {
+    return <p className="chat-form__login-text">Đăng nhập để gửi tin nhắn</p>
+  }
+
   return (
     <form className="chat-form" onSubmit={handleSubmit} noValidate>
-      <div className="chat-form__field">
-        <label htmlFor={nameId} className="chat-form__label">
-          Tên của bạn
-        </label>
-        <input
-          ref={nameRef}
-          id={nameId}
-          className="chat-form__input"
-          type="text"
-          autoComplete="nickname"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          aria-invalid={showNameError}
-          aria-describedby={showNameError ? nameErrorId : undefined}
-        />
-        {showNameError && (
-          <p id={nameErrorId} className="chat-form__error">
-            {nameError}
-          </p>
-        )}
-      </div>
-
       <div className="chat-form__field">
         <label htmlFor={textId} className="chat-form__label">
           Tin nhắn

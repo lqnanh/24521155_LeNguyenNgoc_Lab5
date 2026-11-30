@@ -17,13 +17,16 @@ export async function fetchMessages(roomId, signal) {
   return []
 }
 
-export function sendMessage(roomId, { senderUid, senderName, text }) {
+export function sendMessage(roomId, text, idToken) {
   return request(
     messagesPath(roomId),
     {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ senderUid, senderName, text }),
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
+      body: JSON.stringify({ text }),
     },
     'Không gửi được tin nhắn.'
   )
