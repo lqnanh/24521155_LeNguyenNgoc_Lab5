@@ -7,6 +7,7 @@ import './models/EvidenceReel.js';
 import './models/Message.js';
 import reelsRouter from './routes/reels.js';
 import messagesRouter from './routes/messages.js';
+import { startMessageStream } from './changeStream.js';
 
 const PORT = Number(process.env.PORT) || 3001;
 const { MONGODB_URI, CLIENT_ORIGIN } = process.env;
@@ -54,6 +55,8 @@ async function start() {
     console.error('Kết nối MongoDB thất bại:', err.message);
     process.exit(1);
   }
+
+  startMessageStream();
 
   // Express 5 truyền lỗi (vd: EADDRINUSE) vào callback thay vì ném ra ngoài
   app.listen(PORT, (err) => {

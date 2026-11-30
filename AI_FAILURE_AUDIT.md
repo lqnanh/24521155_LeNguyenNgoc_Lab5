@@ -30,3 +30,6 @@
 
 - EndorseButton.jsx: nút bị disabled lúc đang gửi nên trình duyệt bỏ focus, nhấn Enter xong focus rơi về body, người dùng bàn phím phải tab lại từ đầu
 - Sửa: bỏ disabled, dùng aria-disabled, chặn bấm trùng bằng pendingRef có sẵn
+
+- changeStream.js: stream lỗi thì mở lại sau 5s nhưng mở mới từ lúc đó, ko dùng resume token, tin nhắn gửi trong lúc stream chết vẫn lưu db nhưng ko được đẩy qua pusher
+- Sửa: lưu change._id của sự kiện cuối, mở lại bằng resumeAfter
