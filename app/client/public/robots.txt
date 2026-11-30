@@ -1,0 +1,11 @@
+# Regular crawlers: full access
+User-agent: *
+Allow: /
+
+# AI training crawlers: blocked, except /llms.txt
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+Allow: /llms.txt
+Disallow: /

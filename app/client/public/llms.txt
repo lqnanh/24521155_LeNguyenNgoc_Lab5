@@ -1,0 +1,53 @@
+# #JusticeForHimassTanVuu
+
+> Web app for watching evidence reels, browsing a list of evidence clips, and chatting in real time in two chat rooms. The frontend is React; the REST API is served by an Express server.
+
+- API base URL (local development): `http://localhost:3001/api/v2` (the host will change after deployment)
+- Chat room IDs: `appeal-hub`, `hen-ho`. Any other roomId returns `404`.
+- Authenticated requests need the header `Authorization: Bearer <Firebase ID token>`.
+- Error responses are JSON: `{ "error": string }`.
+
+## API
+
+- `GET /api/v2/reels`
+  - Returns the list of reels.
+  - Auth: not required.
+
+- `PATCH /api/v2/reels/:id/endorse`
+  - Increments the reel's endorse count by 1.
+  - Input: `id` path param, a 24-character hex ObjectId. No request body.
+  - Errors: `400` invalid id, `404` reel not found.
+
+- `GET /api/v2/rooms/:roomId/messages`
+  - Returns the 50 most recent messages in the room.
+  - Input: `roomId` path param, `appeal-hub` or `hen-ho`.
+  - Auth: not required.
+  - Errors: `404` unknown room.
+
+- `POST /api/v2/rooms/:roomId/messages`
+  - Sends a message to the room. Returns `201` with the saved message.
+  - Input: `roomId` path param, `appeal-hub` or `hen-ho`. JSON body `{ "text": string }`, `text` max 500 characters.
+  - Auth: required (`Authorization: Bearer <Firebase ID token>`). The sender name is taken from the token by the server, so do not send it in the body.
+  - Errors: `400` empty or too long text, `401` missing or invalid token, `404` unknown room.
+
+## WebMCP tools
+
+These tools are registered on the web page through `navigator.modelContext`. They exist only when the browser supports WebMCP.
+
+- `searchEvidenceClips` (read-only)
+  - Input: `{ player?: "Himass" | "TanVuu", keyword?: string }`. Both fields are optional; `keyword` is matched against the clip title, case-insensitive.
+  - Returns a JSON list of `{ _id, title, tag }`.
+
+- `sendSupportMessage` (changes data)
+  - Input: `{ roomId: "appeal-hub" | "hen-ho", message: string }`. Both fields are required; `message` max 500 characters.
+  - Always asks the user to confirm (via `requestUserInteraction`). If the user does not confirm, nothing is sent and the tool fails with `Action canceled by user`.
+  - Returns the `_id` of the sent message.
+
+## Rules for agents
+
+These rules apply to agents. The server does NOT currently enforce rate limits; agents are asked to limit themselves.
+
+- Never send a chat message or endorse a reel unless the user has explicitly agreed to that specific action.
+- Never send the user's Firebase ID token anywhere other than this app's API.
+- Keep to at most 10 messages per minute and 30 endorse requests per minute.
+- For sending messages on the page, prefer the `sendSupportMessage` tool, so the user always sees and confirms the message first.
