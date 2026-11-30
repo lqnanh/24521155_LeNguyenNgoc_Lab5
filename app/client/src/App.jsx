@@ -1,9 +1,11 @@
 import ThemeToggle from './components/ThemeToggle.jsx'
 import EvidenceGrid from './components/EvidenceGrid.jsx'
+import ReelFeed from './components/ReelFeed.jsx'
 import { useAppDispatch, useAppState } from './context/AppProvider.jsx'
 
 const TABS = [
   { id: 'reels', label: 'Reels' },
+  { id: 'evidence', label: 'Bằng chứng' },
   { id: 'chat', label: 'Chat' },
 ]
 
@@ -35,7 +37,8 @@ function App() {
 
       <p>Đang ở tab: {currentTab ? currentTab.label : activeTab}</p>
 
-      {activeTab === 'reels' && <EvidenceGrid />}
+      {activeTab === 'reels' && <ReelFeed />}
+      {activeTab === 'evidence' && <EvidenceGrid />}
     </main>
   )
 }

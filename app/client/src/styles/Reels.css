@@ -1,0 +1,102 @@
+/* ===== Khung danh sách video ===== */
+.reel-feed {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  height: 100vh; /* dự phòng cho trình duyệt chưa hỗ trợ dvh */
+  height: 100dvh;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  background: #000;
+}
+
+.reel-feed *,
+.reel-feed *::before,
+.reel-feed *::after {
+  box-sizing: border-box;
+}
+
+.reel-feed:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+
+/* ===== Mỗi video ===== */
+.reel-feed .reel-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.reel-feed .reel-card video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Lớp tối dần ở đáy để chữ trắng luôn đọc được, kể cả trên video sáng */
+.reel-feed .reel-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+/* ===== Tiêu đề đè lên video, góc dưới bên trái ===== */
+.reel-feed .reel-card__title {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  right: 76px; /* chừa chỗ cho nút ở bên phải */
+  bottom: max(24px, env(safe-area-inset-bottom));
+  margin: 0;
+  color: #fff;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  overflow-wrap: anywhere;
+}
+
+/* ===== Nút bật/tắt, góc dưới bên phải ===== */
+.reel-feed .reel-card > button {
+  position: absolute;
+  z-index: 1;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.reel-feed .reel-card > button:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* Viền focus 2 lớp (trắng bên ngoài, đen bên trong), thấy rõ trên mọi nền video */
+.reel-feed .reel-card > button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #000;
+}
