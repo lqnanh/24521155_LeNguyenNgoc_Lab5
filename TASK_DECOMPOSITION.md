@@ -16,3 +16,27 @@
 - [ ] viết EvidenceGrid, tính totalPages với visibleItems trong render
 - [ ] nút trang trước / trang sau
 - [ ] css responsive, bỏ 800px
+
+## gộp project
+- [ ] gộp exc0 vô app/client, tạo app/server
+
+## 1.1
+- [ ] tạo data reels giả (có _id, video, endorsements)
+- [ ] làm ReelCard có video, IntersectionObserver play/pause
+- [ ] nút bật tắt video
+- [ ] làm list reels cuộn dọc, scroll-snap, 100dvh
+- [ ] chữ chạy bằng css
+- [ ] cho vô tab reels
+
+## 1.2
+- [ ] làm server express, kết nối mongo
+- [ ] làm model EvidenceReel (endorsements kiểu số)
+- [ ] thêm vài reel mẫu vô db
+- [ ] route lấy danh sách reels
+- [ ] route PATCH endorse dùng $inc
+
+## sprint 2
+- [ ] client lấy reels từ server thay data giả
+- [ ] nút endorse gọi api
+- [ ] thử cuộn nhanh xem video có tự dừng ko
+- [ ] thử bấm nhiều lần liền xem số có đúng ko

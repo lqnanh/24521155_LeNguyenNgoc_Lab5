@@ -8,7 +8,7 @@
 - ko dùng mấy thư viện cũ: MUI v4, react-ticker, firebase v8, styled-components
 - nút bấm to tầm 44px trở lên cho dễ bấm
 
-## bài 0 (reducer + context)
+## 0 (reducer + context)
 - state chung dùng useReducer, ko dùng nhiều useState lung tung
 - reducer phải là hàm thuần, ko gọi fetch, ko sửa document trong reducer
 - tách 2 context: 1 cái chứa state, 1 cái chứa dispatch
@@ -16,19 +16,17 @@
 - phân trang tính luôn lúc render (slice), ko dùng useEffect để set lại list
 - ko để width cứng 800px, dùng dvh với @container
 
-## bài 1 (reels)
-- video dùng object-fit: cover, khung scroll-snap
-- dùng IntersectionObserver để play/pause, play() phải có .catch()
-- nhớ disconnect observer khi unmount
-- backend tăng like bằng $inc, ko đọc ra rồi cộng rồi save
-- mongoose dùng async/await, ko dùng callback
+## 1 (reels + backend)
+- khung reels cao 100dvh, cuộn dọc có scroll-snap
+- video dùng object-fit: cover, có muted với playsInline
+- play/pause bằng IntersectionObserver (0.75), play() phải có .catch()
+- unmount thì disconnect observer
+- chữ chạy làm bằng css @keyframes, ko cài react-ticker, ai bật giảm chuyển động thì tắt
+- server dùng express 5 + mongoose 8, async/await, ko callback
+- ko dùng mấy option cũ kiểu useNewUrlParser
+- likes đổi thành endorsements kiểu Number, min 0
+- tăng endorse bằng $inc trong findByIdAndUpdate, ko findById rồi ++ rồi save
+- ko tìm thấy reel thì trả 404
+- link mongo với port để trong .env
 
-## bài 2 (realtime)
-- useEffect của pusher chỉ phụ thuộc roomId (với dispatch), ko bỏ messages vào
-- cleanup phải unbind, unsubscribe, disconnect
-- firebase dùng bản modular (v10)
 
-## bài 3 (webmcp)
-- check 'modelContext' in navigator trước khi register
-- tool nào sửa dữ liệu thì phải hỏi người dùng (requestUserInteraction) trước
-- unmount thì unregisterTool
