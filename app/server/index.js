@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 
 // Nạp model ngay khi khởi động để Mongoose tạo index lúc kết nối
 import './models/EvidenceReel.js';
+import reelsRouter from './routes/reels.js';
 
 const PORT = Number(process.env.PORT) || 3001;
 const { MONGODB_URI, CLIENT_ORIGIN } = process.env;
@@ -17,6 +18,9 @@ app.use(express.json());
 app.get('/api/v2/health', (req, res) => {
   res.json({ ok: true });
 });
+
+// Routes
+app.use('/api/v2/reels', reelsRouter);
 
 // 404 cho mọi đường dẫn không khớp route nào
 app.use((req, res) => {
@@ -48,7 +52,12 @@ async function start() {
     process.exit(1);
   }
 
-  app.listen(PORT, () => {
+  // Express 5 truyền lỗi (vd: EADDRINUSE) vào callback thay vì ném ra ngoài
+  app.listen(PORT, (err) => {
+    if (err) {
+      console.error(`Không thể chạy server ở cổng ${PORT}:`, err.message);
+      process.exit(1);
+    }
     console.log(`Server chạy tại http://localhost:${PORT}`);
   });
 }
