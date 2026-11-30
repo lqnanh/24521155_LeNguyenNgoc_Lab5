@@ -15,7 +15,7 @@ function App() {
 
   return (
     <main className="app">
-      <h1>Exercise 0</h1>
+      <h1>#JusticeForHimassTanVuu</h1>
 
       <ThemeToggle />
 

@@ -3,17 +3,18 @@
 Lê Nguyên Ngọc - 24521155
 
 ## trong repo có gì
-- exc0: bài 0.1 với 0.2 (reducer, tách context, phân trang)
+- app/client: frontend react, gộp hết các bài vô đây (đang có bài 0.1 với 0.2)
+- app/server: backend express + mongoose (chưa làm)
 - project-rules.md: mấy luật viết code của lab
 - TASK_DECOMPOSITION.md: chia việc
 - AI_FAILURE_AUDIT.md: chỗ AI viết sai với cách sửa
 
 ## chạy thử
 ```
-cd exc0
+cd app/client
 npm install
 npm run dev
-```![alt text](image.png)
+```
 rồi mở localhost:5173
 
 ## bài 0 làm được gì
