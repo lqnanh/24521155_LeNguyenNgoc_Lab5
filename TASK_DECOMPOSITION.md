@@ -40,3 +40,39 @@
 - [ ] nút endorse gọi api
 - [ ] thử cuộn nhanh xem video có tự dừng ko
 - [ ] thử bấm nhiều lần liền xem số có đúng ko
+
+## 2.1 (server chat)
+- [ ] model Message (roomId, người gửi, text tối đa 500)
+- [ ] route lấy 50 tin mới nhất với route gửi tin
+- [ ] tạo app pusher, để key trong .env
+- [ ] change stream watch insert rồi pusher.trigger
+- [ ] lưu resume token để restart ko mất tin
+
+## 2.2 (client chat)
+- [ ] thêm activeRoom, messages vô reducer
+- [ ] hook useRealtimeRoom, deps chỉ [roomId, dispatch], cleanup unbind_all
+- [ ] hook lấy lịch sử phòng, gộp với tin realtime ko trùng
+- [ ] làm ChatRoom với ChatForm, aria-live cho list tin
+- [ ] mở devtools xem chỉ có 1 websocket
+
+## 2.3 (firebase)
+- [ ] tạo project firebase, bật đăng nhập google
+- [ ] client đăng nhập bằng firebase v10 modular, ko dùng v8
+- [ ] gửi tin kèm id token
+- [ ] server kiểm tra token bằng firebase-admin, sai thì 401
+
+## 3.1 (webmcp đọc)
+- [ ] hook useEvidenceMcp đăng ký searchEvidenceClips, readOnlyHint
+- [ ] ko có navigator.modelContext thì bỏ qua
+- [ ] unmount thì unregisterTool
+
+## 3.2 (webmcp ghi + llms.txt)
+- [ ] tool sendSupportMessage, bắt requestUserInteraction trước khi gửi
+- [ ] người dùng ko đồng ý thì ko gửi
+- [ ] public/llms.txt ghi api với luật cho agent
+- [ ] public/robots.txt
+
+## sprint 3
+- [ ] ghép chat realtime + firebase + tool webmcp
+- [ ] thử gửi 10 tin xem vẫn 1 websocket
+- [ ] thử agent gửi tin phải hiện hỏi xác nhận

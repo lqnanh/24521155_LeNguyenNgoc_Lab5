@@ -29,4 +29,23 @@
 - ko tìm thấy reel thì trả 404
 - link mongo với port để trong .env
 
+## 2 (chat realtime + firebase)
+- tin gửi lên mongo, server tự đẩy qua pusher bằng change stream, ko để client tự trigger pusher
+- PUSHER_SECRET chỉ ở server, client chỉ có key với cluster
+- useRealtimeRoom deps chỉ [roomId, dispatch], ko bỏ messages vô deps
+- cleanup phải unbind_all + unsubscribe, đổi phòng ko được mở thêm websocket
+- reducer bỏ qua tin của phòng khác, ko thêm tin trùng _id
+- list tin có aria-live="polite"
+- firebase dùng v10 modular (import từ firebase/auth), ko firebase.auth() kiểu v8
+- người gửi lấy từ token đã verify ở server, ko lấy từ body
+- ko có token hay token sai thì 401
+
+## 3 (webmcp)
+- đăng ký tool bằng navigator.modelContext.registerTool, kiểm tra có modelContext trước
+- tool chỉ đọc thì để readOnlyHint
+- tool làm đổi dữ liệu (gửi tin) phải gọi requestUserInteraction, người dùng chưa đồng ý thì ko gửi
+- unmount thì unregisterTool, ko để tool còn sót
+- ko đăng ký lại tool mỗi lần state đổi, dùng ref giữ state mới nhất
+- có public/llms.txt với robots.txt
+
 
