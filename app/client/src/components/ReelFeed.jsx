@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import reels from '../data/reels.js'
 import ReelCard from './ReelCard.jsx'
+import TelemetryTicker from './TelemetryTicker.jsx'
 import '../styles/Reels.css'
 
 function ReelFeed() {
@@ -9,16 +10,20 @@ function ReelFeed() {
   const [feedEl, setFeedEl] = useState(null)
 
   return (
-    <section
-      ref={setFeedEl}
-      className="reel-feed"
-      aria-label="Danh sách video"
-      tabIndex={0}
-    >
-      {reels.map((reel) => (
-        <ReelCard key={reel._id} reel={reel} root={feedEl} />
-      ))}
-    </section>
+    <>
+      <TelemetryTicker />
+
+      <section
+        ref={setFeedEl}
+        className="reel-feed"
+        aria-label="Danh sách video"
+        tabIndex={0}
+      >
+        {reels.map((reel) => (
+          <ReelCard key={reel._id} reel={reel} root={feedEl} />
+        ))}
+      </section>
+    </>
   )
 }
 

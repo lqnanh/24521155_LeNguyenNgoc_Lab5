@@ -100,3 +100,121 @@
   outline-offset: 3px;
   box-shadow: 0 0 0 6px #000;
 }
+
+/* ===== Dải chữ chạy (ticker) ===== */
+.ticker {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 6px 8px;
+  background: #111;
+  color: #f5f5f5;
+}
+
+.ticker *,
+.ticker *::before,
+.ticker *::after {
+  box-sizing: border-box;
+}
+
+/* min-width: 0 để dải chữ dài không đẩy khung rộng ra, tránh cuộn ngang */
+.ticker__viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 40s linear infinite;
+  will-change: transform;
+}
+
+.ticker__track.is-paused {
+  animation-play-state: paused;
+}
+
+/* Hai nhóm giống hệt nhau, khoảng cách nằm trong padding của từng dòng
+   nên -50% đúng bằng chiều rộng một nhóm, vòng lặp không bị giật */
+.ticker__group {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticker__item {
+  padding-inline-end: 3rem;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.ticker__toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ticker__toggle:hover {
+  background: #333;
+}
+
+.ticker__toggle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Người dùng bật giảm chuyển động: chữ đứng yên, xuống dòng cho đọc hết */
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track {
+    display: block;
+    width: auto;
+    animation: none;
+    transform: none;
+  }
+
+  .ticker__group {
+    flex-wrap: wrap;
+  }
+
+  .ticker__group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .ticker__item {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ticker__toggle {
+    display: none;
+  }
+}
