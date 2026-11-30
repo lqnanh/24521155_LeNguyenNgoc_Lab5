@@ -3,6 +3,7 @@ import { useAppDispatch, useAppState } from '../context/AppProvider.jsx'
 import { useRealtimeRoom } from '../hooks/useRealtimeRoom.js'
 import { useRoomHistory } from '../hooks/useRoomHistory.js'
 import { useAuth } from '../hooks/useAuth.js'
+import { useWebMcpChatTools } from '../hooks/useWebMcpChatTools.js'
 import AuthBar from './AuthBar.jsx'
 import ChatForm from './ChatForm.jsx'
 import '../styles/Chat.css'
@@ -31,6 +32,7 @@ function ChatRoom() {
 
   useRealtimeRoom(activeRoom)
   const { loading, error } = useRoomHistory(activeRoom)
+  useWebMcpChatTools({ user, roomId: activeRoom })
 
   // Đồng bộ DOM: có tin mới thì cuộn danh sách xuống cuối
   useEffect(() => {
