@@ -5,7 +5,7 @@ import TelemetryTicker from './TelemetryTicker.jsx'
 import '../styles/Reels.css'
 
 function ReelFeed() {
-  const { reels, loading, error } = useReels()
+  const { reels, loading, error, endorse } = useReels()
   // Callback ref: khi section được gắn vào DOM, setFeedEl chạy và component render lại,
   // nhờ đó ReelCard nhận được root thật để tạo observer
   const [feedEl, setFeedEl] = useState(null)
@@ -28,7 +28,7 @@ function ReelFeed() {
           <p>Chưa có video nào.</p>
         ) : (
           reels.map((reel) => (
-            <ReelCard key={reel._id} reel={reel} root={feedEl} />
+            <ReelCard key={reel._id} reel={reel} root={feedEl} onEndorse={endorse} />
           ))
         )}
       </section>

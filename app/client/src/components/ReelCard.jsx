@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { EndorseButton } from './EndorseButton.jsx'
 
 const VISIBLE_THRESHOLD = 0.75
 
@@ -15,7 +16,7 @@ function safePlay(video) {
   }
 }
 
-function ReelCard({ reel, root }) {
+function ReelCard({ reel, root, onEndorse }) {
   const videoRef = useRef(null)
   // true khi người dùng tự bấm dừng, để observer không tự phát lại
   const userPausedRef = useRef(false)
@@ -89,6 +90,8 @@ function ReelCard({ reel, root }) {
       >
         <span aria-hidden="true">{isPlaying ? '❚❚' : '▶'}</span>
       </button>
+
+      <EndorseButton reel={reel} onEndorse={onEndorse} />
     </article>
   )
 }

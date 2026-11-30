@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { fetchReels } from '../api/reels.js'
+import { useCallback, useEffect, useState } from 'react'
+import { endorseReel, fetchReels } from '../api/reels.js'
 
 export function useReels() {
   const [reels, setReels] = useState([])
@@ -27,5 +27,12 @@ export function useReels() {
     return () => controller.abort()
   }, [])
 
-  return { reels, loading, error }
+  // Lỗi được ném tiếp cho ReelCard tự hiển thị, không đụng tới error của cả danh sách
+  const endorse = useCallback(async (id) => {
+    const updated = await endorseReel(id)
+    setReels((prev) => prev.map((r) => (r._id === updated._id ? updated : r)))
+    return updated
+  }, [])
+
+  return { reels, loading, error, endorse }
 }

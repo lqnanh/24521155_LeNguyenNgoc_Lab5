@@ -20,3 +20,13 @@
 
 - server/index.js: AI viết app.listen(PORT, () => ...) bỏ qua tham số lỗi, express 5 gọi callback kèm err khi cổng bị chiếm (EADDRINUSE) nên vẫn in "Server chạy tại..." dù server ko chạy
 - Sửa: callback nhận err, có lỗi thì in ra rồi process.exit(1)
+
+## 2
+- ReelFeed.jsx, ReelCard.jsx: AI lần 2 vẫn trả từng đoạn dù prompt ghi rõ trả nguyên file, đoạn của ReelCard còn ghi export function ReelCard trong khi file thật là export default
+- Sửa: tự ghép, giữ export default như cũ
+
+- Reels.css: prompt kêu sửa màu chữ thông báo trong .reel-feed cho theme sáng nhưng AI bỏ qua, ko có trong phần css trả về
+- Sửa: nhắc lại ở prompt sau
+
+- EndorseButton.jsx: nút bị disabled lúc đang gửi nên trình duyệt bỏ focus, nhấn Enter xong focus rơi về body, người dùng bàn phím phải tab lại từ đầu
+- Sửa: bỏ disabled, dùng aria-disabled, chặn bấm trùng bằng pendingRef có sẵn
