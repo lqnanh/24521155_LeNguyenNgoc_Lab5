@@ -1,6 +1,6 @@
 const API_URL = import.meta.env.VITE_API_URL
 
-async function request(path, options, fallbackMessage) {
+export async function request(path, options, fallbackMessage) {
   if (!API_URL) {
     throw new Error('Chưa cấu hình VITE_API_URL trong file .env của client')
   }
