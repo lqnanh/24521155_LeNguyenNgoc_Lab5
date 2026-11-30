@@ -33,3 +33,9 @@
 
 - changeStream.js: stream lỗi thì mở lại sau 5s nhưng mở mới từ lúc đó, ko dùng resume token, tin nhắn gửi trong lúc stream chết vẫn lưu db nhưng ko được đẩy qua pusher
 - Sửa: lưu change._id của sự kiện cuối, mở lại bằng resumeAfter
+
+- appReducer.js: SET_MESSAGES ghi đè cả danh sách, tin mới tới qua pusher trước khi lịch sử tải xong thì bị xoá khỏi màn hình
+- Sửa: SET_MESSAGES gộp lịch sử với tin đang có, bỏ trùng _id, sắp theo createdAt
+
+- appReducer.js + useRoomHistory.js: SET_MESSAGES ko kiểm tra phòng, đổi phòng đúng lúc lịch sử phòng cũ về thì phòng mới hiện tin của phòng cũ
+- Sửa: SET_MESSAGES gửi kèm roomId, reducer bỏ qua nếu khác activeRoom

@@ -14,7 +14,10 @@ export function useRoomHistory(roomId) {
 
     fetchMessages(roomId, controller.signal)
       .then((list) => {
-        dispatch({ type: 'SET_MESSAGES', payload: list })
+        // Đã đổi phòng hoặc gỡ component trong lúc chờ thì không dispatch
+        if (controller.signal.aborted) return
+
+        dispatch({ type: 'SET_MESSAGES', payload: { roomId, messages: list } })
         setResult({ roomId, error: null })
       })
       .catch((err) => {
