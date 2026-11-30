@@ -1,0 +1,206 @@
+/* ===== Khung phòng chat ===== */
+.chat-room {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.chat-room *,
+.chat-room *::before,
+.chat-room *::after {
+  box-sizing: border-box;
+}
+
+.chat-room__title {
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Nút chọn phòng ===== */
+.chat-room__rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chat-room__room-btn {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Danh sách tin nhắn ===== */
+.chat-room__log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chat-room__status {
+  margin: 0;
+}
+
+.chat-room__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: min(60vh, 520px);
+  height: min(60dvh, 520px);
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  border-radius: 12px;
+}
+
+.chat-room__list:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ===== Bong bóng tin nhắn ===== */
+.chat-message {
+  align-self: flex-start;
+  max-width: 85%;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 12px 12px 12px 4px;
+  background: #161f30;
+  color: #f8fafc;
+}
+
+/* Tin của chính mình: nằm bên phải, thêm viền xanh để phân biệt */
+.chat-message.is-own {
+  align-self: flex-end;
+  border-radius: 12px 12px 4px 12px;
+  box-shadow: inset 0 0 0 1px #3b82f6;
+}
+
+.chat-message__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 0.8125rem;
+  color: #cbd5e1;
+}
+
+.chat-message__sender {
+  font-weight: 600;
+  color: #f8fafc;
+  overflow-wrap: anywhere;
+}
+
+.chat-message__text {
+  margin: 4px 0 0;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Thông báo lỗi (nền riêng nên đọc rõ ở cả theme sáng và tối) ===== */
+.chat-room__error,
+.chat-form__error {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #7f1d1d;
+  color: #fef2f2;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Form gửi tin ===== */
+.chat-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.chat-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.chat-form__label {
+  font-weight: 600;
+}
+
+.chat-form__input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 16px; /* 16px để iOS không tự phóng to khi focus */
+}
+
+.chat-form__textarea {
+  min-height: 4.5em;
+  resize: vertical;
+}
+
+.chat-form__input:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.chat-form__input[aria-invalid='true'] {
+  border: 2px solid #dc2626;
+}
+
+.chat-form__hint {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.chat-form__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.chat-form__submit {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chat-form__submit:hover {
+  background: #1e40af;
+}
+
+/* Viền 2 lớp (trắng trong, xanh ngoài) thấy rõ trên nền sáng lẫn tối.
+   outline trong suốt để chế độ tương phản cao của Windows vẫn hiện viền */
+.chat-form__submit:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 5px #1d4ed8;
+}
+
+.chat-form__submit[aria-disabled='true'] {
+  background: #475569;
+  cursor: progress;
+}

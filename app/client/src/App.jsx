@@ -1,6 +1,7 @@
 import ThemeToggle from './components/ThemeToggle.jsx'
 import EvidenceGrid from './components/EvidenceGrid.jsx'
 import ReelFeed from './components/ReelFeed.jsx'
+import ChatRoom from './components/ChatRoom.jsx'
 import { useAppDispatch, useAppState } from './context/AppProvider.jsx'
 
 const TABS = [
@@ -39,6 +40,7 @@ function App() {
 
       {activeTab === 'reels' && <ReelFeed />}
       {activeTab === 'evidence' && <EvidenceGrid />}
+      {activeTab === 'chat' && <ChatRoom />}
     </main>
   )
 }
