@@ -16,3 +16,7 @@
 ## 1
 - reels.js: AI đưa 2 link video google (ForBiggerBlazes, ForBiggerJoyrides) đã chết, mở ra bị 403 forbidden, link w3schools cũng lúc được lúc 403
 - Sửa: thay hết bằng clip mẫu mới
+
+
+- server/index.js: AI viết app.listen(PORT, () => ...) bỏ qua tham số lỗi, express 5 gọi callback kèm err khi cổng bị chiếm (EADDRINUSE) nên vẫn in "Server chạy tại..." dù server ko chạy
+- Sửa: callback nhận err, có lỗi thì in ra rồi process.exit(1)
