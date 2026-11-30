@@ -42,3 +42,7 @@
 
 - ChatForm.jsx: chưa đăng nhập thì ChatForm render thêm 1 AuthBar trong khi ChatRoom đã có AuthBar ở đầu, ra 2 nút "Đăng nhập bằng Google", mỗi cái có state riêng
 - Sửa: bỏ AuthBar trong ChatForm, chỉ để câu nhắc đăng nhập
+
+## 3
+- App.jsx: đề bắt trả nguyên file mà AI chỉ đưa 2 đoạn bảo tự chèn (import với dòng gọi useEvidenceMcp())
+- Sửa: tự ghép vô App.jsx, thêm đuôi .js/.jsx cho import giống mấy file khác

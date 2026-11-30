@@ -3,6 +3,7 @@ import EvidenceGrid from './components/EvidenceGrid.jsx'
 import ReelFeed from './components/ReelFeed.jsx'
 import ChatRoom from './components/ChatRoom.jsx'
 import { useAppDispatch, useAppState } from './context/AppProvider.jsx'
+import { useEvidenceMcp } from './hooks/useEvidenceMcp.js'
 
 const TABS = [
   { id: 'reels', label: 'Reels' },
@@ -11,6 +12,7 @@ const TABS = [
 ]
 
 function App() {
+  useEvidenceMcp()
   const { activeTab } = useAppState()
   const dispatch = useAppDispatch()
 
