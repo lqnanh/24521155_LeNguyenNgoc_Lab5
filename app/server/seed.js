@@ -16,6 +16,8 @@ const reels = [
     fps: 60,
     syncOffsetMs: 0,
     verticalRecoilDeg: 2.4,
+    // Quay trước ngày cấm
+    recordedAt: new Date('2026-08-14T20:30:00+07:00'),
     bannedAt: BANNED_AT,
   },
   {
@@ -26,6 +28,8 @@ const reels = [
     fps: 58,
     syncOffsetMs: 40,
     verticalRecoilDeg: 4.1,
+    // Quay trước ngày cấm
+    recordedAt: new Date('2026-07-26T19:15:00+07:00'),
     bannedAt: BANNED_AT,
   },
   {
@@ -36,6 +40,8 @@ const reels = [
     fps: 54,
     syncOffsetMs: 120,
     verticalRecoilDeg: 0.6,
+    // Quay trước ngày cấm
+    recordedAt: new Date('2026-09-13T21:40:00+07:00'),
     bannedAt: BANNED_AT,
   },
   {
@@ -46,6 +52,8 @@ const reels = [
     fps: 60,
     syncOffsetMs: 0,
     verticalRecoilDeg: 3.5,
+    // Cố ý để trống để thử trường hợp chưa rõ ngày quay
+    recordedAt: null,
     bannedAt: BANNED_AT,
   },
   {
@@ -56,6 +64,8 @@ const reels = [
     fps: 56,
     syncOffsetMs: 250,
     verticalRecoilDeg: 2.9,
+    // Quay sau ngày cấm, khớp với tiêu đề
+    recordedAt: new Date('2026-09-24T20:00:00+07:00'),
     bannedAt: BANNED_AT,
   },
 ];

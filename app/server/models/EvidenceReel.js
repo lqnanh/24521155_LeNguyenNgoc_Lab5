@@ -40,6 +40,11 @@ const evidenceReelSchema = new mongoose.Schema(
       default: 0,
       min: 0,
     },
+    // Ngày giờ quay video, chưa rõ thì null
+    recordedAt: {
+      type: Date,
+      default: null,
+    },
     // Ngày bị cấm thi đấu, để trống là null
     bannedAt: {
       type: Date,
