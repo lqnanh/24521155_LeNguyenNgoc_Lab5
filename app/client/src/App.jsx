@@ -4,6 +4,7 @@ import ReelFeed from './components/ReelFeed.jsx'
 import ChatRoom from './components/ChatRoom.jsx'
 import { useAppDispatch, useAppState } from './context/AppProvider.jsx'
 import { useEvidenceMcp } from './hooks/useEvidenceMcp.js'
+import { useTelemetryMcp } from './hooks/useTelemetryMcp.js'
 
 const TABS = [
   { id: 'reels', label: 'Reels' },
@@ -13,6 +14,7 @@ const TABS = [
 
 function App() {
   useEvidenceMcp()
+  useTelemetryMcp()
   const { activeTab } = useAppState()
   const dispatch = useAppDispatch()
 

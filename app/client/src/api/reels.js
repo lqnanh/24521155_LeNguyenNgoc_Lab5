@@ -32,6 +32,15 @@ export function fetchReels(signal) {
   return request('/api/v2/reels', { signal }, 'Không tải được danh sách video')
 }
 
+// Thông số của 1 video, không cần đăng nhập
+export function fetchReelTelemetry(id, signal) {
+  return request(
+    `/api/v2/reels/${encodeURIComponent(id)}/telemetry`,
+    { signal },
+    'Không tải được thông số video'
+  )
+}
+
 // Gửi kèm Firebase ID token để server xác minh người ủng hộ
 export function endorseReel(id, idToken) {
   return request(
