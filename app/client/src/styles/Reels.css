@@ -283,3 +283,65 @@
   color: #fff;
   padding: 16px;
 }
+
+/* ===== Bảng thông số (HUD), góc trên bên trái video ===== */
+.recoil-hud {
+  position: absolute;
+  z-index: 1;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  max-width: min(240px, calc(100% - 24px));
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.75); /* nền tối mờ, đọc rõ trên video sáng */
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  pointer-events: none; /* không chặn bấm vào video và các nút */
+}
+
+.recoil-hud__list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  row-gap: 2px;
+  margin: 0;
+}
+
+.recoil-hud__list dt {
+  color: #ccc;
+}
+
+.recoil-hud__list dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Nhãn trạng thái fps: có chữ, màu chỉ để hỗ trợ */
+.recoil-hud__status {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 0 6px;
+  border: 1px solid transparent; /* hiện viền khi bật chế độ tương phản cao */
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.recoil-hud__status--nominal {
+  background: #2e7d32;
+  color: #fff;
+}
+
+.recoil-hud__status--marginal {
+  background: #f9a825;
+  color: #000;
+}
+
+.recoil-hud__status--desync {
+  background: #c62828;
+  color: #fff;
+}
