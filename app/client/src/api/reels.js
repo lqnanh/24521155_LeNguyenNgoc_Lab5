@@ -32,10 +32,14 @@ export function fetchReels(signal) {
   return request('/api/v2/reels', { signal }, 'Không tải được danh sách video')
 }
 
-export function endorseReel(id) {
+// Gửi kèm Firebase ID token để server xác minh người ủng hộ
+export function endorseReel(id, idToken) {
   return request(
     `/api/v2/reels/${encodeURIComponent(id)}/endorse`,
-    { method: 'PATCH' },
+    {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${idToken}` },
+    },
     'Không gửi được lượt ủng hộ'
   )
 }

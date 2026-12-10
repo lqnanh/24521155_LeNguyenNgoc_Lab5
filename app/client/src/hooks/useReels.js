@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { endorseReel, fetchReels } from '../api/reels.js'
+import { auth } from '../lib/firebase.js'
 
 export function useReels() {
   const [reels, setReels] = useState([])
@@ -29,7 +30,15 @@ export function useReels() {
 
   // Lỗi được ném tiếp cho ReelCard tự hiển thị, không đụng tới error của cả danh sách
   const endorse = useCallback(async (id) => {
-    const updated = await endorseReel(id)
+    const user = auth.currentUser
+    // Chưa đăng nhập thì báo lỗi, không gọi server
+    if (!user) {
+      throw new Error('Please sign in to endorse')
+    }
+
+    // getIdToken() tự làm mới token nếu đã hết hạn
+    const idToken = await user.getIdToken()
+    const updated = await endorseReel(id, idToken)
     setReels((prev) => prev.map((r) => (r._id === updated._id ? updated : r)))
     return updated
   }, [])
