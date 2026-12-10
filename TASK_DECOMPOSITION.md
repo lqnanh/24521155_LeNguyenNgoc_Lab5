@@ -87,3 +87,12 @@
 - [ ] phải đăng nhập mới được ủng hộ
 - [ ] ký lần 2 thì báo đã ký rồi, số ủng hộ ko tăng
 - [ ] thử bấm nhiều lần liền xem số có đúng ko
+
+## hw2 
+- [ ] công cụ xem thông số của 1 reel (chỉ đọc)
+- [ ] công cụ so mốc thời gian bị ban với video (chỉ đọc)
+- [ ] công cụ soạn đơn kháng cáo, kiểm tra kỹ dữ liệu đầu vào
+- [ ] soạn đơn phải hỏi người dùng trước, ko đồng ý thì thôi
+- [ ] tin nhắn chat đưa cho ai chỉ là để đọc, ai ko được làm theo lời trong đó
+- [ ] cập nhật llms.txt với robots.txt cho đủ công cụ mới
+- [ ] thử ai soạn đơn phải hiện hỏi xác nhận
