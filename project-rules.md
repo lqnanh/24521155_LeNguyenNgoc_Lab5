@@ -48,4 +48,12 @@
 - ko đăng ký lại tool mỗi lần state đổi, dùng ref giữ state mới nhất
 - có public/llms.txt với robots.txt
 
+## hw1 
+- làm tiếp trên app cũ, ko tạo app mới
+- thông số, nhãn, danh sách đã lọc thì tính luôn lúc hiện, ko lưu thêm chỗ khác
+- mỗi người chỉ ký 1 lần cho 1 reel, chặn ngay ở database
+- ký trùng thì trả 409, số ủng hộ giữ nguyên
+- vẫn tăng số bằng $inc, ko đọc ra cộng rồi lưu lại
+- người ký lấy từ tài khoản đã đăng nhập, ko lấy từ dữ liệu gửi lên
+- dữ liệu vụ việc phải đúng thật, ko bịa
 

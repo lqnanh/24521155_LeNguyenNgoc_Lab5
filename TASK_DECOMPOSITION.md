@@ -76,3 +76,14 @@
 - [ ] ghép chat realtime + firebase + tool webmcp
 - [ ] thử gửi 10 tin xem vẫn 1 websocket
 - [ ] thử agent gửi tin phải hiện hỏi xác nhận
+
+## hw1 
+- [ ] thêm vô dữ liệu reel: vòng đấu, độ lệch tiếng/hình, mốc thời gian bị ban
+- [ ] thêm vài reel mẫu có đủ thông tin mới
+- [ ] làm bảng thông số hiện trên mỗi video (fps, độ giật, độ lệch)
+- [ ] gắn nhãn tốt / tạm / lỗi theo fps
+- [ ] lọc clip theo người chơi và theo vòng đấu
+- [ ] làm bảng lưu chữ ký, mỗi người chỉ ký 1 lần cho 1 reel
+- [ ] phải đăng nhập mới được ủng hộ
+- [ ] ký lần 2 thì báo đã ký rồi, số ủng hộ ko tăng
+- [ ] thử bấm nhiều lần liền xem số có đúng ko
