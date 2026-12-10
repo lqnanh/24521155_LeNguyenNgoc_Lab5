@@ -1,0 +1,121 @@
+/* Khung đơn kháng cáo nháp */
+.appeal-draft {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--btn-border);
+  border-radius: 12px;
+}
+
+/* Chưa có nháp: div rỗng, không viền, không chiếm chỗ.
+   Không dùng display: none để vùng aria-live vẫn còn trong cây trợ năng */
+.appeal-draft:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.appeal-draft h2 {
+  margin: 0 0 0.75rem;
+}
+
+.appeal-draft h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+.appeal-draft p,
+.appeal-draft ul {
+  margin: 0;
+}
+
+/* Chữ dài (tiêu đề, ý chính, link dài...) tự xuống dòng */
+.appeal-draft p,
+.appeal-draft li,
+.appeal-draft dd {
+  overflow-wrap: anywhere;
+}
+
+/* Dòng ghi chú: nổi bật bằng vạch trái và chữ đậm, màu chữ vẫn là --text */
+.appeal-draft__notice {
+  padding: 0.5rem 0.75rem;
+  background: var(--bg);
+  color: var(--text);
+  border-left: 4px solid var(--focus);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Lý do: giữ xuống dòng của người viết */
+.appeal-draft__reason {
+  white-space: pre-line;
+}
+
+.appeal-draft ul {
+  padding-left: 1.25rem;
+}
+
+/* Thông số: 2 cột tên | giá trị */
+.appeal-draft__telemetry {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.appeal-draft__telemetry dt {
+  font-weight: 600;
+}
+
+.appeal-draft__telemetry dd {
+  margin: 0;
+}
+
+.appeal-draft__time {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+
+/* 2 nút cạnh nhau, màn hình hẹp thì xuống dòng */
+.appeal-draft__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* Thông báo sao chép */
+.appeal-draft__copy {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 4px;
+}
+
+/* Thành công: viền liền + dấu ✓ */
+.appeal-draft__copy--copied {
+  border: 1px solid var(--btn-border);
+}
+
+.appeal-draft__copy--copied::before {
+  content: '✓ ';
+  content: '✓ ' / '';
+  font-weight: 700;
+}
+
+/* Lỗi: viền nét đứt dày hơn, chữ đậm + dấu ✕ */
+.appeal-draft__copy--error {
+  border: 2px dashed var(--focus);
+  font-weight: 600;
+}
+
+.appeal-draft__copy--error::before {
+  content: '✕ ';
+  content: '✕ ' / '';
+  font-weight: 700;
+}

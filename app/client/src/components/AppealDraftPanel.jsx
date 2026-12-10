@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useAppDispatch, useAppState } from '../context/AppProvider.jsx'
+import '../styles/AppealDraft.css'
 
 const EMPTY = '—'
 
