@@ -11,6 +11,11 @@ const evidenceReelSchema = new mongoose.Schema(
       type: String,
       enum: ['Himass', 'TanVuu'],
     },
+    // Vòng đấu: không bắt buộc, không mặc định
+    stage: {
+      type: String,
+      enum: ['qualifier', 'group', 'final', 'scrim'],
+    },
     videoUrl: {
       type: String,
       required: true,
@@ -20,6 +25,12 @@ const evidenceReelSchema = new mongoose.Schema(
       required: true,
       default: 60,
     },
+    // Độ lệch hình và tiếng (ms), không âm
+    syncOffsetMs: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
     verticalRecoilDeg: {
       type: Number,
       required: true,
@@ -28,6 +39,11 @@ const evidenceReelSchema = new mongoose.Schema(
       type: Number,
       default: 0,
       min: 0,
+    },
+    // Ngày bị cấm thi đấu, để trống là null
+    bannedAt: {
+      type: Date,
+      default: null,
     },
   },
   { timestamps: true }
