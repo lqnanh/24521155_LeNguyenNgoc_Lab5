@@ -30,6 +30,9 @@ export function useReels() {
 
   // Lỗi được ném tiếp cho ReelCard tự hiển thị, không đụng tới error của cả danh sách
   const endorse = useCallback(async (id) => {
+    // Chờ Firebase khôi phục phiên đăng nhập xong rồi mới đọc currentUser
+    await auth.authStateReady()
+
     const user = auth.currentUser
     // Chưa đăng nhập thì báo lỗi, không gọi server
     if (!user) {
