@@ -5,6 +5,7 @@ import mongoose from 'mongoose';
 // Nạp model ngay khi khởi động để Mongoose tạo index lúc kết nối
 import './models/EvidenceReel.js';
 import './models/Message.js';
+import './models/AppealSignature.js';
 import reelsRouter from './routes/reels.js';
 import messagesRouter from './routes/messages.js';
 import { startMessageStream } from './changeStream.js';
