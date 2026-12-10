@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { EndorseButton } from './EndorseButton.jsx'
+import RecoilTelemetryHud from './RecoilTelemetryHud.jsx'
 
 const VISIBLE_THRESHOLD = 0.75
 
@@ -81,6 +82,8 @@ function ReelCard({ reel, root, onEndorse }) {
       />
 
       <h2 className="reel-card__title">{reel.title}</h2>
+
+      <RecoilTelemetryHud reel={reel} />
 
       <button
         type="button"
