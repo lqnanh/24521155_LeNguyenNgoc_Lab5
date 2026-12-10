@@ -9,6 +9,8 @@ export const initialState = {
   pageSize: 6,
   activeRoom: 'appeal-hub',
   messages: [],
+  // Đơn kháng cáo nháp do trợ lý AI soạn, chưa có thì null
+  appealDraft: null,
 }
 
 function toTime(value) {
@@ -59,6 +61,17 @@ export function appReducer(state, action) {
 
       return { ...state, messages: [...state.messages, message] }
     }
+    case 'SET_APPEAL_DRAFT': {
+      const draft = action.payload
+      // Payload không phải object thì bỏ qua
+      if (!draft || typeof draft !== 'object' || Array.isArray(draft)) return state
+
+      return { ...state, appealDraft: draft }
+    }
+    case 'CLEAR_APPEAL_DRAFT':
+      // Đã trống thì giữ nguyên state
+      if (state.appealDraft === null) return state
+      return { ...state, appealDraft: null }
     default:
       throw new Error(`Unknown action type: ${action.type}`)
   }

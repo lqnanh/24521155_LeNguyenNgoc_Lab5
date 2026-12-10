@@ -2,6 +2,7 @@ import ThemeToggle from './components/ThemeToggle.jsx'
 import EvidenceGrid from './components/EvidenceGrid.jsx'
 import ReelFeed from './components/ReelFeed.jsx'
 import ChatRoom from './components/ChatRoom.jsx'
+import AppealDraftPanel from './components/AppealDraftPanel.jsx'
 import { useAppDispatch, useAppState } from './context/AppProvider.jsx'
 import { useEvidenceMcp } from './hooks/useEvidenceMcp.js'
 import { useTelemetryMcp } from './hooks/useTelemetryMcp.js'
@@ -39,6 +40,8 @@ function App() {
           </button>
         ))}
       </div>
+
+      <AppealDraftPanel />
 
       <p>Đang ở tab: {currentTab ? currentTab.label : activeTab}</p>
 
