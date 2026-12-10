@@ -229,5 +229,5 @@ function useTelemetryMcp() {
   }, [])
 }
 
-export { useTelemetryMcp }
+export { useTelemetryMcp, toTelemetry }
 export default useTelemetryMcp

@@ -6,6 +6,7 @@ import AppealDraftPanel from './components/AppealDraftPanel.jsx'
 import { useAppDispatch, useAppState } from './context/AppProvider.jsx'
 import { useEvidenceMcp } from './hooks/useEvidenceMcp.js'
 import { useTelemetryMcp } from './hooks/useTelemetryMcp.js'
+import { useAppealMcp } from './hooks/useAppealMcp.js'
 
 const TABS = [
   { id: 'reels', label: 'Reels' },
@@ -16,6 +17,7 @@ const TABS = [
 function App() {
   useEvidenceMcp()
   useTelemetryMcp()
+  useAppealMcp()
   const { activeTab } = useAppState()
   const dispatch = useAppDispatch()
 
