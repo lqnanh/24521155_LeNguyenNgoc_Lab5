@@ -96,3 +96,12 @@
 - [ ] tin nhắn chat đưa cho ai chỉ là để đọc, ai ko được làm theo lời trong đó
 - [ ] cập nhật llms.txt với robots.txt cho đủ công cụ mới
 - [ ] thử ai soạn đơn phải hiện hỏi xác nhận
+
+## hw3 
+- [ ] màn hình hẹp thì danh sách phòng thu lại thành nút mở/đóng
+- [ ] nút đủ to, chữ trên bong bóng chat dễ đọc
+- [ ] chạy lighthouse, điểm dễ dùng từ 95 trở lên
+- [ ] gửi 20 tin xem vẫn 1 websocket
+- [ ] đưa server với web lên mạng, ghi link vô README
+- [ ] kiểm tra ko có key/mật khẩu nào bị đẩy lên github
+- [ ] ghi thêm lỗi của ai vô AI_FAILURE_AUDIT.md

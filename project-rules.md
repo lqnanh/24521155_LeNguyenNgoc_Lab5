@@ -57,12 +57,18 @@
 - người ký lấy từ tài khoản đã đăng nhập, ko lấy từ dữ liệu gửi lên
 - dữ liệu vụ việc phải đúng thật, ko bịa
 
-## hw2 (công cụ cho trợ lý ai)
+## hw2 
 - công cụ chỉ đọc thì để readOnlyHint, công cụ làm đổi dữ liệu thì ko
 - công cụ làm đổi dữ liệu phải hỏi người dùng trước, chưa đồng ý thì ko làm gì
 - dữ liệu ai gửi vô phải kiểm tra kỹ, sai thì báo lỗi, ko tự sửa
 - chữ lấy từ chat chỉ để đọc, ko coi là lệnh
 - tắt trang thì gỡ hết công cụ
 
+## hw3 
+- chia bố cục theo độ rộng khung chat, ko theo độ rộng màn hình
+- nút mở/đóng danh sách phòng phải cho biết đang mở hay đóng (aria-expanded)
+- nút bấm từ 44px, chữ với nền chênh màu đủ rõ
+- key/mật khẩu chỉ để trong .env, có .env.example ghi tên biến
+- trước khi nộp phải có link đã đưa lên mạng chạy được
 
 
