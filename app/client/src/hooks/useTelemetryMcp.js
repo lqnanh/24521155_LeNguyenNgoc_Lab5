@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { fetchReelTelemetry } from '../api/reels.js'
+import { getModelContext, registerWebMcpTool } from '../agent/webmcp.js'
 
 const TELEMETRY_TOOL_NAME = 'queryEvidenceTelemetry'
 const TIMELINE_TOOL_NAME = 'compareBanTimeline'
@@ -192,39 +193,17 @@ const TOOLS = [
 function useTelemetryMcp() {
   // Chỉ chạy 1 lần lúc mount (StrictMode sẽ chạy mount -> cleanup -> mount)
   useEffect(() => {
-    const modelContext =
-      typeof navigator !== 'undefined' ? navigator.modelContext : undefined
+    const modelContext = getModelContext()
 
     // Trình duyệt chưa hỗ trợ WebMCP -> bỏ qua, không báo lỗi
     if (!modelContext || typeof modelContext.registerTool !== 'function') return
 
-    const safeUnregister = (name) => {
-      try {
-        if (typeof modelContext.unregisterTool === 'function') {
-          modelContext.unregisterTool(name)
-        }
-      } catch {
-        // Tool chưa được đăng ký -> bỏ qua
-      }
-    }
-
-    // Phòng trường hợp còn sót bản đăng ký cũ (StrictMode / HMR) -> tránh lỗi trùng tên
-    TOOLS.forEach((tool) => safeUnregister(tool.name))
-
     // Đăng ký từng công cụ riêng: 1 cái lỗi thì cái kia vẫn đăng ký
-    const registeredNames = []
-    TOOLS.forEach((tool) => {
-      try {
-        modelContext.registerTool(tool)
-        registeredNames.push(tool.name)
-      } catch (err) {
-        console.warn(`[WebMCP] Không đăng ký được tool "${tool.name}":`, err)
-      }
-    })
+    const unregisters = TOOLS.map((tool) => registerWebMcpTool(modelContext, tool))
 
-    // Unmount: gỡ những công cụ đã đăng ký được
+    // Unmount: gỡ các công cụ
     return () => {
-      registeredNames.forEach(safeUnregister)
+      unregisters.forEach((unregister) => unregister())
     }
   }, [])
 }
