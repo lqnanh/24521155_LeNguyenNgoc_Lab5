@@ -5,9 +5,12 @@
   flex-direction: column;
   gap: 12px;
   width: 100%;
-  max-width: 640px;
+  max-width: 960px;
   margin-inline: auto;
   min-width: 0;
+  /* Cho các phần tử con đổi bố cục theo độ rộng của khung chat, không theo màn hình */
+  container-type: inline-size;
+  container-name: chat-room;
 }
 
 .chat-room *,
@@ -22,6 +25,66 @@
   overflow-wrap: anywhere;
 }
 
+/* ===== Bố cục thân phòng chat (mặc định: khung hẹp, xếp dọc) ===== */
+.chat-room__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.chat-room__sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chat-room__main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ===== Nút mở/đóng danh sách phòng =====
+   Thêm .chat-room phía trước để không bị class .btn dùng chung ghi đè display */
+.chat-room .chat-room__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+}
+
+/* Mũi tên vẽ bằng viền, dùng currentColor nên luôn cùng màu chữ của nút */
+.chat-room__toggle::after {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.chat-room__toggle[aria-expanded='true']::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+/* Danh sách phòng: khung hẹp thì ẩn, chỉ hiện khi mở ngăn kéo (nằm trong luồng, đẩy nội dung xuống) */
+.chat-room__nav {
+  display: none;
+  width: 100%;
+  min-width: 0;
+}
+
+.chat-room__nav.is-open {
+  display: block;
+}
+
 /* ===== Nút chọn phòng ===== */
 .chat-room__rooms {
   display: flex;
@@ -34,6 +97,36 @@
   max-width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+/* ===== Khung chat rộng từ 600px: cột phòng bên trái, tin nhắn bên phải ===== */
+@container chat-room (min-width: 600px) {
+  .chat-room__body {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+
+  .chat-room .chat-room__toggle {
+    display: none;
+  }
+
+  /* Luôn hiện, kể cả khi trạng thái ngăn kéo đang là đóng */
+  .chat-room__nav,
+  .chat-room__nav.is-open {
+    display: block;
+  }
+
+  .chat-room__rooms {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .chat-room__room-btn {
+    width: 100%;
+    text-align: start;
+  }
 }
 
 /* ===== Danh sách tin nhắn ===== */

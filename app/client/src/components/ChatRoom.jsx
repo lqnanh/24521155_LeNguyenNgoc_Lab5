@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useAppDispatch, useAppState } from '../context/AppProvider.jsx'
 import { useRealtimeRoom } from '../hooks/useRealtimeRoom.js'
 import { useRoomHistory } from '../hooks/useRoomHistory.js'
@@ -28,7 +28,12 @@ function ChatRoom() {
   const dispatch = useAppDispatch()
   const { user, loading: authLoading } = useAuth()
   const headingId = useId()
+  const roomsNavId = useId()
   const listRef = useRef(null)
+  const roomsToggleRef = useRef(null)
+
+  // Trạng thái đóng/mở ngăn kéo phòng chỉ là trạng thái giao diện nên giữ ngay trong component
+  const [isRoomsOpen, setIsRoomsOpen] = useState(false)
 
   useRealtimeRoom(activeRoom)
   const { loading, error } = useRoomHistory(activeRoom)
@@ -45,6 +50,27 @@ function ChatRoom() {
   const isEmpty = !loading && !error && messages.length === 0
   const myUid = user ? user.uid : null
 
+  // Đóng ngăn kéo rồi đưa focus về nút mở/đóng.
+  // Khi khung rộng, nút đang display: none nên focus() không làm gì, focus giữ nguyên chỗ cũ
+  function closeRooms() {
+    setIsRoomsOpen(false)
+    const toggle = roomsToggleRef.current
+    if (toggle) toggle.focus()
+  }
+
+  function handleSelectRoom(roomId) {
+    dispatch({ type: 'SET_ROOM', payload: roomId })
+    if (isRoomsOpen) closeRooms()
+  }
+
+  // Escape chỉ đóng ngăn kéo khi focus đang ở nút mở/đóng hoặc ở các nút phòng
+  function handleRoomsKeyDown(event) {
+    if (event.key === 'Escape' && isRoomsOpen) {
+      event.preventDefault()
+      closeRooms()
+    }
+  }
+
   return (
     <section className="chat-room" aria-labelledby={headingId}>
       <AuthBar />
@@ -53,74 +79,100 @@ function ChatRoom() {
         {currentRoom ? currentRoom.label : activeRoom}
       </h2>
 
-      <div className="chat-room__rooms" role="group" aria-label="Chọn phòng chat">
-        {ROOMS.map((room) => (
+      <div className="chat-room__body">
+        <div className="chat-room__sidebar">
+          {/* Nút mở/đóng chỉ hiện khi khung chat hẹp hơn 600px (xem @container trong Chat.css) */}
           <button
-            key={room.id}
+            ref={roomsToggleRef}
             type="button"
-            className="btn chat-room__room-btn"
-            aria-pressed={room.id === activeRoom}
-            onClick={() => dispatch({ type: 'SET_ROOM', payload: room.id })}
+            className="btn chat-room__toggle"
+            aria-expanded={isRoomsOpen}
+            aria-controls={roomsNavId}
+            onClick={() => setIsRoomsOpen((open) => !open)}
+            onKeyDown={handleRoomsKeyDown}
           >
-            {room.label}
+            Phòng chat
           </button>
-        ))}
+
+          <nav
+            id={roomsNavId}
+            className={isRoomsOpen ? 'chat-room__nav is-open' : 'chat-room__nav'}
+            aria-label="Danh sách phòng chat"
+          >
+            <div className="chat-room__rooms" role="group" aria-label="Chọn phòng chat">
+              {ROOMS.map((room) => (
+                <button
+                  key={room.id}
+                  type="button"
+                  className="btn chat-room__room-btn"
+                  aria-pressed={room.id === activeRoom}
+                  onClick={() => handleSelectRoom(room.id)}
+                  onKeyDown={handleRoomsKeyDown}
+                >
+                  {room.label}
+                </button>
+              ))}
+            </div>
+          </nav>
+        </div>
+
+        <div className="chat-room__main">
+          <div className="chat-room__log" aria-busy={loading}>
+            {loading && (
+              <p className="chat-room__status" role="status">
+                Đang tải...
+              </p>
+            )}
+
+            {error && (
+              <p className="chat-room__error" role="alert">
+                {error}
+              </p>
+            )}
+
+            {isEmpty && (
+              <p className="chat-room__status">Chưa có tin nhắn nào trong phòng này.</p>
+            )}
+
+            <ul
+              ref={listRef}
+              className="chat-room__list"
+              aria-live="polite"
+              aria-label="Tin nhắn"
+              tabIndex={0}
+            >
+              {messages.map((message) => {
+                const isOwn = myUid !== null && message.senderUid === myUid
+                const time = formatTime(message.createdAt)
+
+                return (
+                  <li
+                    key={message._id}
+                    className={isOwn ? 'chat-message is-own' : 'chat-message'}
+                  >
+                    <div className="chat-message__meta">
+                      <span className="chat-message__sender">
+                        {isOwn ? `${message.senderName} (bạn)` : message.senderName}
+                      </span>
+                      {time && <time dateTime={message.createdAt}>{time}</time>}
+                    </div>
+                    <p className="chat-message__text">{message.text}</p>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+
+          {/* Chờ Firebase xác định trạng thái đăng nhập để không nháy câu "Đăng nhập để gửi" */}
+          {authLoading ? (
+            <p className="chat-room__status" role="status">
+              Đang kiểm tra đăng nhập...
+            </p>
+          ) : (
+            <ChatForm roomId={activeRoom} user={user} />
+          )}
+        </div>
       </div>
-
-      <div className="chat-room__log" aria-busy={loading}>
-        {loading && (
-          <p className="chat-room__status" role="status">
-            Đang tải...
-          </p>
-        )}
-
-        {error && (
-          <p className="chat-room__error" role="alert">
-            {error}
-          </p>
-        )}
-
-        {isEmpty && (
-          <p className="chat-room__status">Chưa có tin nhắn nào trong phòng này.</p>
-        )}
-
-        <ul
-          ref={listRef}
-          className="chat-room__list"
-          aria-live="polite"
-          aria-label="Tin nhắn"
-          tabIndex={0}
-        >
-          {messages.map((message) => {
-            const isOwn = myUid !== null && message.senderUid === myUid
-            const time = formatTime(message.createdAt)
-
-            return (
-              <li
-                key={message._id}
-                className={isOwn ? 'chat-message is-own' : 'chat-message'}
-              >
-                <div className="chat-message__meta">
-                  <span className="chat-message__sender">
-                    {isOwn ? `${message.senderName} (bạn)` : message.senderName}
-                  </span>
-                  {time && <time dateTime={message.createdAt}>{time}</time>}
-                </div>
-                <p className="chat-message__text">{message.text}</p>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-
-      {/* Chờ Firebase xác định trạng thái đăng nhập để không nháy câu "Đăng nhập để gửi" */}
-      {authLoading ? (
-        <p className="chat-room__status" role="status">
-          Đang kiểm tra đăng nhập...
-        </p>
-      ) : (
-        <ChatForm roomId={activeRoom} user={user} />
-      )}
     </section>
   )
 }
