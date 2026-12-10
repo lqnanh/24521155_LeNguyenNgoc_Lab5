@@ -345,3 +345,75 @@
   background: #c62828;
   color: #fff;
 }
+
+/* ===== Bộ lọc video, nằm ngoài khung cuộn ===== */
+.reel-filters {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 8px;
+  background: #111;
+  color: #f5f5f5;
+}
+
+.reel-filters *,
+.reel-filters *::before,
+.reel-filters *::after {
+  box-sizing: border-box;
+}
+
+/* Màn hình hẹp thì nút tự xuống dòng */
+.reel-filters__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.reel-filters__label {
+  flex: 0 0 auto;
+  min-width: 5.5rem;
+  color: #ccc;
+  font-size: 0.875rem;
+}
+
+.reel-filters__btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid rgb(255 255 255 / 0.5);
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.reel-filters__btn:hover {
+  background: #333;
+}
+
+/* Nút đang chọn: đảo màu, viền trắng đậm, gạch chân (không chỉ khác màu) */
+.reel-filters__btn[aria-pressed='true'] {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.reel-filters__btn[aria-pressed='true']:hover {
+  background: #e0e0e0;
+}
+
+.reel-filters__btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #000;
+}
