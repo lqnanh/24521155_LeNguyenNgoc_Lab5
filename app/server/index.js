@@ -13,9 +13,16 @@ import { startMessageStream } from './changeStream.js';
 const PORT = Number(process.env.PORT) || 3001;
 const { MONGODB_URI, CLIENT_ORIGIN } = process.env;
 
+// CLIENT_ORIGIN có thể chứa nhiều địa chỉ cách nhau bằng dấu phẩy.
+// Bỏ khoảng trắng thừa, bỏ dấu / ở cuối (trình duyệt gửi Origin không có /), bỏ phần tử rỗng
+const allowedOrigins = (CLIENT_ORIGIN || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 const app = express();
 
-app.use(cors({ origin: CLIENT_ORIGIN }));
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 // Health check
@@ -49,6 +56,12 @@ async function start() {
     process.exit(1);
   }
 
+  // Thiếu CLIENT_ORIGIN hoặc tách ra không còn địa chỉ nào thì dừng luôn, không kết nối MongoDB
+  if (allowedOrigins.length === 0) {
+    console.error('Thiếu biến môi trường CLIENT_ORIGIN (hoặc không có địa chỉ hợp lệ nào)');
+    process.exit(1);
+  }
+
   try {
     await mongoose.connect(MONGODB_URI);
     console.log('Đã kết nối MongoDB');
@@ -66,6 +79,7 @@ async function start() {
       process.exit(1);
     }
     console.log(`Server chạy tại http://localhost:${PORT}`);
+    console.log(`Client được phép (CORS): ${allowedOrigins.join(', ')}`);
   });
 }
 
